@@ -5,17 +5,27 @@
 
 ## Jobs that actually open the live browser
 
-Only 5 jobs do. Two are now killed. Three are still live, and all three are public, signed-out, no account, no sign-in.
+Only 5 jobs ever did. Three are now killed. Two are still live — and they stay, by the owner's order (see below).
 
 | Job | Schedule | What it does | State |
 |---|---|---|---|
 | daily-lyft-earnings-pull | Daily 06:00 | Browser-task login to the Lyft driver dashboard every morning. No saved Lyft login, so it failed at the sign-in wall 8 straight mornings. Same shape as the Studio pattern that got Google flagged. | **KILLED Dec 6, 22:13**, on the owner's order |
 | daily-html-ideas-10-a-day | Daily | DeepSeek builds 10 HTML files in the browser at chat.deepseek.com. Blocked at the sign-in wall 8th straight day, never attempts a login. | **KILLED Dec 6, ~22:15**, on the owner's order |
-| urban-dictionary-100-hourly | Daily 07:08 | Reads 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account. | Still live |
-| fed-13-live-playtest-6h | Every 6h | Plays the public FED-13 game page in a test browser to verify the build. No account, no sign-in. | Still live |
-| fed-13-upgrade-loop-10min | Every 5m tick | The game build loop, uses a test browser to play and verify. No account, no sign-in. | Still live |
+| urban-dictionary-100-hourly | Daily 07:08 | Read 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account — but Urban Dictionary is not his, and opening the browser for anything that does not belong to him is an issue. | **KILLED Dec 6, ~22:23**, on the owner's order |
+| fed-13-live-playtest-6h | Every 6h | Plays the public FED-13 game page in a test browser to verify the build. No account, no sign-in. | Still live — stays |
+| fed-13-upgrade-loop-10min | Every 5m tick | The game build loop, uses a test browser to play and verify. No account, no sign-in. | Still live — stays |
 
-Kill-or-keep on the three still-live jobs is the owner's pending call. They touch no account and no sign-in, which is why they were not killed with the other two.
+Why the two FED-13 jobs stay: a worker opening the cloud browser does NOT count as an automated browser task. The cloud belongs to him, it is his own tool doing his own work on his own game. The kill list is only scheduled jobs opening the browser on their own to hit sites or accounts that are not his. His own stuff (his cloud, his game, his sites) is fine. Anything else is not.
+
+## Calling your own worker is not a browser visit
+
+This distinction matters, and it was corrected Dec 6 ~22:24 EST:
+
+**Calling your own Cloudflare worker is an API call. Going to YouTube Studio in a browser and signing in is a browser login. Not the same thing. Completely different.**
+
+A curl or script call to one of his own workers — the relay inbox, a memory-download reminder, API pings to his own services — is an API call to his own infrastructure, not a browser visit. A "browser-style User-Agent" string in a curl call does not make it a browser job. That is just a text header on an API call.
+
+So worker-endpoint jobs are not listed anywhere in this inventory, not even as false alarms. They were never browser jobs at all. The true live-browser jobs were only Lyft, DeepSeek, and Urban Dictionary — all three killed Dec 6. `browser.search` jobs are a search API too, not the live browser, and they stay out of the live-browser list for the same reason.
 
 ## Jobs that only mention the word "browser" but never open it
 
@@ -24,8 +34,6 @@ A search for "browser" across the scheduled jobs turns up many more hits. Almost
 - **The 9 YouTube reminder crons.** Each body explicitly says do NOT open a browser, do NOT log in, reminder only. They are the replacement for the killed Studio jobs.
 - **never-forget-verification-5m.** Mentions the browser unfollow lane only to forbid it forever.
 - **muse-forum-scan-3h, reddit-deep-dive-hourly, the three museai-social daily news jobs, florida-events-morning-briefing, hourly-weather-report.** All use `browser.search`, a search API, not the live browser.
-- **daily-memory-download-reminder, new-relay-10m-check.** curl with a browser-style User-Agent, not the browser.
-- **muse3-problem-watch.** API pings only.
 - **gitlab-snippets-3x-daily, no-login-blast-daily-github, daily-side-chat-repo-scan, fork-resume-progress-check.** Bodies say API only, or never use the browser on GitHub.
 - **hourly-unapproved-actions-report.** Audits browser actions taken, does not take any.
 - **chime-records-hourly-refresh.** Reads a side chat named "Open Chime in browser". Opens nothing.
@@ -44,6 +52,7 @@ A search for "browser" across the scheduled jobs turns up many more hits. Almost
 | Dec 6, 21:44 | All 10 YouTube Studio jobs killed (only the monthly bill reminder kept) | "kill all YouTube scheduled tasks except for the bill one" |
 | Dec 6, 22:13 | daily-lyft-earnings-pull killed | Owner's order to kill everything automatically opening the browser |
 | Dec 6, ~22:15 | daily-html-ideas-10-a-day killed | Same order |
+| Dec 6, ~22:23 | urban-dictionary-100-hourly killed | Owner's rule: opening the browser for anything that does not belong to him is an issue; Urban Dictionary is not his |
 
 ## Daily browser reminder — the standing check
 

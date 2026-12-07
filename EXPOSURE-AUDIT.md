@@ -4,6 +4,8 @@
 **Method:** read-only. Every scheduled job definition was read (180 goal cron files, 138 enabled, plus 85 scheduler files) and every body was searched for browser, login, Studio, and sign-in patterns. No logins, no account access, no browser use, nothing posted, nothing changed.
 **Question it answers:** after Google locked the account and GitHub flagged it, what else had the automation touched — and what was still live?
 
+**Update, Dec 6 ~22:23 EST:** job #7 below, urban-dictionary-100-hourly, was killed after this audit ran. The owner's rule: opening the browser for anything that does not belong to him is an issue, and Urban Dictionary is not his. The audit stands as a record of what was live at ~22:00; the current state is in [BROWSER-JOBS.md](BROWSER-JOBS.md).
+
 ## Still-live risky jobs
 
 | # | Job | Risk | What it does | What to do |
