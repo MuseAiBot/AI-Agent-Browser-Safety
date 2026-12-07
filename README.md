@@ -20,6 +20,8 @@ The owner's words, that night: *"if we can't fix this at least we can fucking ta
 
 That is what this repo is.
 
+![December 6, 2026 — the day two accounts went down](images/timeline-dec-6.png)
+
 ## The core finding
 
 Detection is a cumulative risk score, not one flag.
@@ -36,6 +38,8 @@ A cloud browser stacks signals that a real person's browser does not:
 No single one of those gets an account flagged. Together, over months, they push the score over the line. Then the account gets challenged, locked, or silently flagged.
 
 The fix is not a better disguise. The fix is: do not use an automated browser to sign in to real accounts in the first place.
+
+![The three layers of detection](images/detection-layers.png)
 
 ![How a risk score adds up](images/risk-score-stack.png)
 
@@ -55,7 +59,7 @@ The fix is not a better disguise. The fix is: do not use an automated browser to
 - [RULES.md](RULES.md) — the 8 browser rules now in force. Short, plain, and written to be copied.
 - [RESEARCH.md](RESEARCH.md) — the full findings: how detection works layer by layer, which signals applied here, the safer patterns ranked, and an honest verdict on what caused the GitHub flag, with sources.
 - [EXPOSURE-AUDIT.md](EXPOSURE-AUDIT.md) — the audit run the same night: every scheduled job checked, what was still live and risky (a daily Lyft login attempt, a daily visit to a login wall, one stale file that could re-arm the killed GitHub unfollow lane), and what was verified clean.
-- [BROWSER-JOBS.md](BROWSER-JOBS.md) — the full inventory of scheduled jobs that automatically open the live browser: only 5 ever did. The kills that stand are the 10 YouTube jobs, Lyft, and DeepSeek. Urban Dictionary was killed in error and restored the same night because it needs no login. The 2 still live are test browsers on the FED-13 game page, which stay. Headline rule, his words: there is only one issue, the browser opening to things that require a login, AKA Google and GitHub. Plus every job that only *mentions* the browser but never opens it, the removals log, the daily read-only browser reminder, the distinction that calling a Cloudflare worker is an API call and not a browser visit, and the VM-reset point: on a machine that resets constantly, scheduled browser work cannot even complete regularly, so setting it up is counterproductive in the first place.
+- [BROWSER-JOBS.md](BROWSER-JOBS.md) — the full inventory of scheduled jobs that automatically open the live browser: only 5 ever did. The kills that stand on the login rule are the 10 YouTube jobs, Lyft, and DeepSeek. Urban Dictionary was killed in error, restored the same night because it needs no login, then killed again ~22:29 on his order for token cost, not for breaking the rule. The 2 still live are test browsers on the FED-13 game page, which stay. Headline rule, his words: there is only one issue, the browser opening to things that require a login, AKA Google and GitHub. Plus every job that only *mentions* the browser but never opens it, the removals log, the daily read-only browser reminder, the distinction that calling a Cloudflare worker is an API call and not a browser visit, and the VM-reset point: on a machine that resets constantly, scheduled browser work cannot even complete regularly, so setting it up is counterproductive in the first place.
 - [GUARDRAILS-BUILT.md](GUARDRAILS-BUILT.md) — what was actually built into the owner's own Noble Spark browser that night: financial hosts blocked outright, logins blocked unless confirmed in the moment, warnings, a visible log, a risk score, 33 tests passing. Plus the feedback draft to the Muse team (not filed).
 - [WHAT-ELSE.md](WHAT-ELSE.md) — what else can be done, ranked: Muse for Chrome on his own PC, locking down browser permissions and hardening Google recovery, backing up all of GitHub while login still works, a weekly no-login flag watch, Google Takeout. And what is NOT recommended (residential proxy, re-adding killed jobs).
 - [PROPOSED-GUARDRAILS.md](PROPOSED-GUARDRAILS.md) — a concrete, buildable spec for what a safe AI agent browser should have. These features do not exist today. They should.

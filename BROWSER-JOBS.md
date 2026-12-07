@@ -15,13 +15,13 @@ After the Dec 6 kills (10 YouTube jobs, Lyft, DeepSeek), nothing left auto-opens
 
 ## Jobs that actually open the live browser
 
-Only 5 jobs ever did. Two are killed and stay killed (Lyft, DeepSeek). One was killed in error and restored the same night (Urban Dictionary — no login, never broke the rule). Two are still live, and they stay (FED-13 test browsers — no login).
+Only 5 jobs ever did. Two are killed and stay killed on the login rule (Lyft, DeepSeek). One was killed in error, restored the same night, then killed again for token cost, not for breaking the rule (Urban Dictionary — see its row below). Two are still live, and they stay (FED-13 test browsers — no login).
 
 | Job | Schedule | What it does | State |
 |---|---|---|---|
 | daily-lyft-earnings-pull | Daily 06:00 | Browser-task login to the Lyft driver dashboard every morning. No saved Lyft login, so it failed at the sign-in wall 8 straight mornings. Same shape as the Studio pattern that got Google flagged. | **KILLED Dec 6, 22:13**, on the owner's order |
 | daily-html-ideas-10-a-day | Daily | DeepSeek builds 10 HTML files in the browser at chat.deepseek.com. Blocked at the sign-in wall 8th straight day, never attempts a login. | **KILLED Dec 6, ~22:15**, on the owner's order |
-| urban-dictionary-100-hourly | Daily 07:08 | Reads 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account, **no login required**. | **RESTORED Dec 6, ~22:26** — killed ~22:23, then restored the same night (cron re-added from the archived definition, same body, next run Mon Dec 7 07:26 EST). It requires no login, so it never broke the rule and should never have been removed. |
+| urban-dictionary-100-hourly | Daily 07:08 | Reads 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account, **no login required**. | **KILLED AGAIN Dec 6, ~22:29** — killed ~22:23 in error, restored ~22:26 (it never broke the login rule), then killed again ~22:29 on his order "kill all of this" after he asked whether it consumes a lot of tokens. It does: 100 pages plus a live browser task every morning, steady daily spend. 6,953 definitions read, 70 batches, letter A page 39 of 1,153 — about 190 years to finish at 100/day. The files (definitions.md, progress.md) are untouched, so it can resume where it stopped if he ever wants it back. |
 | fed-13-live-playtest-6h | Every 6h | Plays the public FED-13 game page in a test browser to verify the build. No account, no sign-in. | Still live — stays |
 | fed-13-upgrade-loop-10min | Every 5m tick | The game build loop, uses a test browser to play and verify. No account, no sign-in. | Still live — stays |
 
@@ -64,6 +64,7 @@ A search for "browser" across the scheduled jobs turns up many more hits. Almost
 | Dec 6, ~22:15 | daily-html-ideas-10-a-day killed | Same order |
 | Dec 6, ~22:23 | urban-dictionary-100-hourly killed | Killed in error — it requires no login, so it never broke the rule. |
 | Dec 6, ~22:26 | urban-dictionary-100-hourly restored | Cron re-added from the archived definition, same body, next run Mon Dec 7 07:26 EST. |
+| Dec 6, ~22:29 | urban-dictionary-100-hourly killed again | His order "kill all of this" — token cost, not the login rule. Files untouched, resumable. |
 
 ## Daily browser reminder — the standing check
 
