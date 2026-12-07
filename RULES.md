@@ -6,7 +6,7 @@ These are the rules now in force after December 6, 2026. They are written to be 
 
 **Anything that requires a login should not ever be automatically opened. Ever.**
 
-That is the clean rule, in the owner's words (Dec 6 ~22:24 EST). It covers Lyft, DeepSeek, YouTube Studio, GitHub, banks, carriers, payments — anything with a sign-in. No-login public pages and calls to his own Cloudflare workers are outside it; they are not browser logins.
+That is the clean rule, in the owner's words (Dec 6 ~22:24 EST). It covers Lyft, DeepSeek, YouTube Studio, GitHub, banks, carriers, payments — anything with a sign-in. No-login public pages and calls to Cloudflare workers are outside it; they are not browser logins.
 
 Ownership is NOT the issue. That framing was raised and then retracted by the owner the same night ("No man, ownership is not the issue. Logging in is the issue. Focus."). Do not use it. The rule is about the login, not about whose site it is.
 

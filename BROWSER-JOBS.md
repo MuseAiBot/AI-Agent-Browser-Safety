@@ -7,13 +7,13 @@
 
 **Anything that requires a login should not ever be automatically opened. Ever.**
 
-That is the clean rule, in the owner's words (Dec 6 ~22:24 EST). It covers Lyft, DeepSeek, YouTube Studio, GitHub, banks, carriers, payments — anything with a sign-in. No-login public pages and calls to his own Cloudflare workers are outside it; they are not browser logins.
+That is the clean rule, in the owner's words (Dec 6 ~22:24 EST). It covers Lyft, DeepSeek, YouTube Studio, GitHub, banks, carriers, payments — anything with a sign-in. No-login public pages and calls to Cloudflare workers are outside it; they are not browser logins.
 
 Ownership is NOT the issue. That framing was raised and then retracted by the owner the same night ("No man, ownership is not the issue. Logging in is the issue. Focus."). Do not use it. The rule is about the login, not about whose site it is.
 
 ## Current state: complies
 
-After the Dec 6 kills (10 YouTube jobs, Lyft, DeepSeek, Urban Dictionary), nothing left auto-opens anything that requires a login. The FED-13 test browsers open his own game with no login, and the reminder crons open nothing at all. The daily browser reminder (daily ~09:53 EST) keeps checking that this stays true.
+After the Dec 6 kills (10 YouTube jobs, Lyft, DeepSeek, Urban Dictionary), nothing left auto-opens anything that requires a login. The FED-13 test browsers open the game page with no login, and the reminder crons open nothing at all. The daily browser reminder (daily ~09:53 EST) keeps checking that this stays true.
 
 ## Jobs that actually open the live browser
 
@@ -27,7 +27,7 @@ Only 5 jobs ever did. Three are now killed. Two are still live — and they stay
 | fed-13-live-playtest-6h | Every 6h | Plays the public FED-13 game page in a test browser to verify the build. No account, no sign-in. | Still live — stays |
 | fed-13-upgrade-loop-10min | Every 5m tick | The game build loop, uses a test browser to play and verify. No account, no sign-in. | Still live — stays |
 
-Why the two FED-13 jobs stay: they open a page that requires no login. A worker opening the cloud browser does NOT count as an automated browser task either — the cloud is his own tool doing his own work — but the rule that decides it is the login, not the ownership. No login, no violation.
+Why the two FED-13 jobs stay: they open a page that requires no login. That is the whole test. No login, no violation.
 
 ## Calling your own worker is not a browser visit
 
@@ -35,7 +35,7 @@ This distinction matters, and it was corrected Dec 6 ~22:24 EST:
 
 **Calling your own Cloudflare worker is an API call. Going to YouTube Studio in a browser and signing in is a browser login. Not the same thing. Completely different.**
 
-A curl or script call to one of his own workers — the relay inbox, a memory-download reminder, API pings to his own services — is an API call to his own infrastructure, not a browser visit. A "browser-style User-Agent" string in a curl call does not make it a browser job. That is just a text header on an API call.
+A curl or script call to a Cloudflare worker — the relay inbox, a memory-download reminder, API pings — is an API call to that infrastructure, not a browser visit. A "browser-style User-Agent" string in a curl call does not make it a browser job. That is just a text header on an API call.
 
 So worker-endpoint jobs are not listed anywhere in this inventory, not even as false alarms. They were never browser jobs at all. The true live-browser jobs were only Lyft, DeepSeek, and Urban Dictionary — all three killed Dec 6. `browser.search` jobs are a search API too, not the live browser, and they stay out of the live-browser list for the same reason.
 
