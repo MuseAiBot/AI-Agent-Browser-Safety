@@ -37,6 +37,8 @@ No single one of those gets an account flagged. Together, over months, they push
 
 The fix is not a better disguise. The fix is: do not use an automated browser to sign in to real accounts in the first place.
 
+![How a risk score adds up](images/risk-score-stack.png)
+
 ## The short version of the safe pattern
 
 1. **Official APIs first.** APIs are built to be automated. Browsers are built for humans.
@@ -48,10 +50,16 @@ The fix is not a better disguise. The fix is: do not use an automated browser to
 
 ## What is in this repo
 
+- [HOW-DANGEROUS.md](HOW-DANGEROUS.md) — start here after this page. The plain-language explainer: what "dangerous" actually means, why the score builds silently for months, what does NOT save you (hiding one fingerprint tell, a proxy, "but I used the API"), and what does. With diagrams.
 - [INCIDENT-2026-12-06.md](INCIDENT-2026-12-06.md) — the timeline of what happened on December 6, 2026: the Google lockout, the GitHub flag, the 10 scheduled jobs that were killed, and the 9 reminder-only jobs that replaced them.
 - [RULES.md](RULES.md) — the 8 browser rules now in force. Short, plain, and written to be copied.
 - [RESEARCH.md](RESEARCH.md) — the full findings: how detection works layer by layer, which signals applied here, the safer patterns ranked, and an honest verdict on what caused the GitHub flag, with sources.
+- [EXPOSURE-AUDIT.md](EXPOSURE-AUDIT.md) — the audit run the same night: every scheduled job checked, what was still live and risky (a daily Lyft login attempt, a daily visit to a login wall, one stale file that could re-arm the killed GitHub unfollow lane), and what was verified clean.
+- [GUARDRAILS-BUILT.md](GUARDRAILS-BUILT.md) — what was actually built into the owner's own Noble Spark browser that night: financial hosts blocked outright, logins blocked unless confirmed in the moment, warnings, a visible log, a risk score, 33 tests passing. Plus the feedback draft to the Muse team (not filed).
+- [WHAT-ELSE.md](WHAT-ELSE.md) — what else can be done, ranked: Muse for Chrome on his own PC, locking down browser permissions and hardening Google recovery, backing up all of GitHub while login still works, a weekly no-login flag watch, Google Takeout. And what is NOT recommended (residential proxy, re-adding killed jobs).
 - [PROPOSED-GUARDRAILS.md](PROPOSED-GUARDRAILS.md) — a concrete, buildable spec for what a safe AI agent browser should have. These features do not exist today. They should.
+
+![Dangerous pattern vs. safe pattern](images/safe-vs-dangerous.png)
 
 ## A note on the GitHub flag
 

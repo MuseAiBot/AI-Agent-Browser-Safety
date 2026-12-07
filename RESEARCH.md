@@ -10,6 +10,8 @@ The core fact from every public source: detection is a risk score, not one flag.
 
 ## 2. How detection works, layer by layer
 
+![The three layers of detection](images/detection-layers.png)
+
 ### Network layer — checked before any page loads
 
 - **Datacenter ASN / IP reputation.** Traffic from cloud hosting ASNs (AWS, DigitalOcean, Hetzner, etc.) scores higher than residential ISP or mobile carrier IPs. IP-intelligence services flag `is_hosting` (datacenter IP), `is_proxy`, `is_vpn`, `is_abuse` (recent abuse reports on that IP). A mobile user-agent arriving from a hosting IP is treated as near-certain bot traffic. Shared egress IPs are worse: the same IP is used by many unrelated users, so its abuse history is not yours.
