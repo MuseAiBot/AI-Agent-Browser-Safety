@@ -3,6 +3,18 @@
 **Checked:** December 6, 2026 ~22:15 EST, from the live scheduled-job files (archived copies excluded).
 **Why this file exists:** the owner asked for every single thing that automatically opens the browser, and said they all need to be killed. This is the complete answer — what actually opens the browser, what only *mentions* the browser, and what is already dead.
 
+## The one rule
+
+**Anything that requires a login should not ever be automatically opened. Ever.**
+
+That is the clean rule, in the owner's words (Dec 6 ~22:24 EST). It covers Lyft, DeepSeek, YouTube Studio, GitHub, banks, carriers, payments — anything with a sign-in. No-login public pages and calls to his own Cloudflare workers are outside it; they are not browser logins.
+
+Ownership is NOT the issue. That framing was raised and then retracted by the owner the same night ("No man, ownership is not the issue. Logging in is the issue. Focus."). Do not use it. The rule is about the login, not about whose site it is.
+
+## Current state: complies
+
+After the Dec 6 kills (10 YouTube jobs, Lyft, DeepSeek, Urban Dictionary), nothing left auto-opens anything that requires a login. The FED-13 test browsers open his own game with no login, and the reminder crons open nothing at all. The daily browser reminder (daily ~09:53 EST) keeps checking that this stays true.
+
 ## Jobs that actually open the live browser
 
 Only 5 jobs ever did. Three are now killed. Two are still live — and they stay, by the owner's order (see below).
@@ -11,11 +23,11 @@ Only 5 jobs ever did. Three are now killed. Two are still live — and they stay
 |---|---|---|---|
 | daily-lyft-earnings-pull | Daily 06:00 | Browser-task login to the Lyft driver dashboard every morning. No saved Lyft login, so it failed at the sign-in wall 8 straight mornings. Same shape as the Studio pattern that got Google flagged. | **KILLED Dec 6, 22:13**, on the owner's order |
 | daily-html-ideas-10-a-day | Daily | DeepSeek builds 10 HTML files in the browser at chat.deepseek.com. Blocked at the sign-in wall 8th straight day, never attempts a login. | **KILLED Dec 6, ~22:15**, on the owner's order |
-| urban-dictionary-100-hourly | Daily 07:08 | Read 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account — but Urban Dictionary is not his, and opening the browser for anything that does not belong to him is an issue. | **KILLED Dec 6, ~22:23**, on the owner's order |
+| urban-dictionary-100-hourly | Daily 07:08 | Read 100 Urban Dictionary definitions a day using the browser only. Public site, signed-out, no account, **no login required**. | **KILLED Dec 6, ~22:23** — but that kill rested on the ownership framing the owner has since retracted (see the one rule above). Under the login rule, this job does not violate anything. Whether it comes back is his pending call. |
 | fed-13-live-playtest-6h | Every 6h | Plays the public FED-13 game page in a test browser to verify the build. No account, no sign-in. | Still live — stays |
 | fed-13-upgrade-loop-10min | Every 5m tick | The game build loop, uses a test browser to play and verify. No account, no sign-in. | Still live — stays |
 
-Why the two FED-13 jobs stay: a worker opening the cloud browser does NOT count as an automated browser task. The cloud belongs to him, it is his own tool doing his own work on his own game. The kill list is only scheduled jobs opening the browser on their own to hit sites or accounts that are not his. His own stuff (his cloud, his game, his sites) is fine. Anything else is not.
+Why the two FED-13 jobs stay: they open a page that requires no login. A worker opening the cloud browser does NOT count as an automated browser task either — the cloud is his own tool doing his own work — but the rule that decides it is the login, not the ownership. No login, no violation.
 
 ## Calling your own worker is not a browser visit
 
@@ -52,7 +64,7 @@ A search for "browser" across the scheduled jobs turns up many more hits. Almost
 | Dec 6, 21:44 | All 10 YouTube Studio jobs killed (only the monthly bill reminder kept) | "kill all YouTube scheduled tasks except for the bill one" |
 | Dec 6, 22:13 | daily-lyft-earnings-pull killed | Owner's order to kill everything automatically opening the browser |
 | Dec 6, ~22:15 | daily-html-ideas-10-a-day killed | Same order |
-| Dec 6, ~22:23 | urban-dictionary-100-hourly killed | Owner's rule: opening the browser for anything that does not belong to him is an issue; Urban Dictionary is not his |
+| Dec 6, ~22:23 | urban-dictionary-100-hourly killed | Killed on the ownership framing, which the owner retracted the same night in favor of the login rule. Whether it comes back is his pending call. |
 
 ## Daily browser reminder — the standing check
 
