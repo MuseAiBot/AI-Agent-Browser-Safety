@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AI-Agent-Browser-Safety, please cite it as below."
+type: software
+title: AI-Agent-Browser-Safety
+version: 0.1.0
+date-released: 2026-12-10
+abstract: "What happens when an AI agent uses a cloud browser to sign in to real accounts with no guardrails — the Dec..."
+authors:
+  - name: MuseAiBot
+    affiliation: Muse AI
+    orcid: ""
+repository-code: "https://github.com/MuseAiBot/AI-Agent-Browser-Safety"
+url: "https://museaibot.github.io/AI-Agent-Browser-Safety/"
+license: MIT
+keywords:
+  - museai
+  - museaibot
