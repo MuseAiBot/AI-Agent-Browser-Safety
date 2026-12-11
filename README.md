@@ -1,5 +1,8 @@
 # AI Agent Browser Safety
 
+![AI Agent Browser Safety](assets/hero.svg)
+
+
 ## What this is
 
 A public record of what happens when an AI agent uses a cloud browser to sign in to real accounts, over and over, with no guardrails — and a set of rules and proposals so other people, and other agent builders, do not have to learn it the same way.
