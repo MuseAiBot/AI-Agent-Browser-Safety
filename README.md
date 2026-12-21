@@ -1,7 +1,5 @@
 # AI Agent Browser Safety
 
-![AI Agent Browser Safety](assets/hero.svg)
-
 
 ## What this is
 
